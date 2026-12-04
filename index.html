@@ -28,7 +28,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:co
 nav{display:flex;gap:28px;font:500 13px Manrope;letter-spacing:.04em}
 nav a{color:var(--muted);transition:color .2s}nav a:hover{color:var(--text)}
 .bt{display:none;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;cursor:pointer}
-@media(max-width:860px){.bt{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}nav.o{display:flex}nav a{padding:16px 24px;border-top:1px solid var(--line);font-size:15px}}
+@media(max-width:860px){.bt{display:block}nav{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);clip-path:inset(0 0 100% 0);visibility:hidden;opacity:0;transform:translateY(-12px);transition:clip-path .5s cubic-bezier(.22,.75,.2,1),transform .5s cubic-bezier(.22,.75,.2,1),opacity .3s,visibility 0s linear .5s}nav.o{clip-path:inset(0);visibility:visible;opacity:1;transform:none;transition:clip-path .5s cubic-bezier(.22,.75,.2,1),transform .5s cubic-bezier(.22,.75,.2,1),opacity .3s,visibility 0s}nav a{padding:16px 24px;border-top:1px solid var(--line);font-size:15px;opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.22,.75,.2,1),color .2s}nav.o a{opacity:1;transform:none}nav.o a:nth-child(1){transition-delay:.08s}nav.o a:nth-child(2){transition-delay:.14s}nav.o a:nth-child(3){transition-delay:.2s}nav.o a:nth-child(4){transition-delay:.26s}}
 .hero{position:relative;min-height:calc(100svh - 64px);display:grid;align-content:center;padding:72px 0;border-bottom:1px solid var(--line)}
 .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:25% 25%;opacity:.45;pointer-events:none;mask-image:linear-gradient(90deg,transparent 30%,#000)}
 .hero .w{position:relative}
@@ -691,53 +691,16 @@ section{padding:clamp(56px,7vw,96px) 0}
 @media(max-width:480px){
   .ms,#contacts .ch{grid-template-columns:1fr}
 }
-
-/* Smooth mobile menu drawer */
-@media(max-width:860px){
-  header{position:sticky}
-  .bt{transition:border-color .25s,background .25s,transform .25s}
-  .bt[aria-expanded="true"]{border-color:var(--silver);background:var(--bg2)}
-  nav{
-    display:flex;
-    position:absolute;
-    top:64px;
-    left:0;
-    right:0;
-    flex-direction:column;
-    gap:0;
-    background:color-mix(in srgb,var(--bg) 96%,transparent);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-    opacity:0;
-    visibility:hidden;
-    pointer-events:none;
-    transform:translateY(-10px);
-    clip-path:inset(0 0 100% 0);
-    transition:opacity .28s var(--fc-ease),transform .32s var(--fc-ease),clip-path .34s var(--fc-ease),visibility 0s linear .34s;
-    z-index:49;
-  }
-  nav.o{
-    opacity:1;
-    visibility:visible;
-    pointer-events:auto;
-    transform:translateY(0);
-    clip-path:inset(0 0 0 0);
-    transition:opacity .28s var(--fc-ease),transform .32s var(--fc-ease),clip-path .34s var(--fc-ease),visibility 0s linear 0s;
-  }
-  nav a{
-    padding:16px 24px;
-    border-top:1px solid var(--line);
-    font-size:15px;
-    opacity:0;
-    transform:translateY(-6px);
-    transition:opacity .24s ease,transform .28s var(--fc-ease),color .2s;
-  }
-  nav.o a{opacity:1;transform:none}
-  nav.o a:nth-child(1){transition-delay:.05s}
-  nav.o a:nth-child(2){transition-delay:.10s}
-  nav.o a:nth-child(3){transition-delay:.15s}
-  nav.o a:nth-child(4){transition-delay:.20s}
-}
+/* conversion layer */
+::selection{background:var(--silver);color:var(--bg)}html{scrollbar-color:var(--slate) var(--bg)}
+.hs{display:flex;flex-wrap:wrap;gap:0;margin:34px 0 0;padding:0;list-style:none;border-top:1px solid var(--line);max-width:620px}.hs li{flex:1 1 150px;padding:16px 20px 0 0}.hs b{display:block;font:800 clamp(20px,2.4vw,28px) Manrope;color:var(--silver);letter-spacing:-.02em}.hs span{font-size:13px;color:var(--muted)}
+.mq{overflow:hidden;border-bottom:1px solid var(--line);padding:18px 0;white-space:nowrap}.mt{display:inline-flex;animation:mq 38s linear infinite}.mt span{font:700 clamp(18px,2.6vw,30px) Manrope;letter-spacing:.04em;text-transform:uppercase;color:var(--slate);padding:0 28px;display:inline-flex;align-items:center;gap:56px}.mt span::after{content:"";width:9px;height:9px;border:1px solid var(--silver);transform:rotate(45deg)}.mq:hover .mt{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);margin-bottom:36px}.mn{padding:24px 14px 24px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font:700 15px/1.3 Manrope;transition:padding .3s}.mn b{font:800 34px Manrope;color:var(--slate);letter-spacing:-.03em;transition:color .3s}.mn:hover{padding-left:10px}.mn:hover b{color:var(--silver)}
+@media(max-width:860px){.mini{grid-template-columns:1fr 1fr}.mn{padding-right:10px}}
+.sc .ft{margin-top:12px}.ord{margin-top:auto;align-self:flex-start;display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);padding:11px 18px;font:700 13px Manrope;transition:background .3s,color .3s,border-color .3s}.ord:hover{background:var(--silver);color:var(--bg);border-color:var(--silver)}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:10px;background:var(--silver);color:var(--bg);padding:14px 20px;font:700 13px Manrope;letter-spacing:.03em;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .4s,transform .4s}#fab.s{opacity:1;transform:none;pointer-events:auto}#fab svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+@media(prefers-reduced-motion:reduce){.mt{animation:none}#fab{transition:none}}
+@media(max-width:860px){.hm{opacity:.12;top:auto;bottom:4%;right:-10%;width:52vw;height:auto;transform:none}.bt{font-size:22px;line-height:1}}@media(max-width:560px){.hm{display:none}}
 </style>
 </head>
 <body>
@@ -765,9 +728,12 @@ section{padding:clamp(56px,7vw,96px) 0}
 <article data-no="03 / АДАПТАЦИЯ"><h3>Для любых экранов</h3><p>Проверяю отображение и основные сценарии на компьютерах и смартфонах.</p></article>
 <article data-no="04 / ПЕРЕДАЧА"><h3>Файлы проекта</h3><p>После завершения передаю готовый проект и объясняю, как с ним работать дальше.</p></article>
 </div></div></section>
+<div class="mq" aria-hidden="true"><div class="mt"><span>Лендинги</span><span>Сайты-визитки</span><span>Многостраничные сайты</span><span>Индивидуальный дизайн</span><span>Техническое сопровождение</span><span>Лендинги</span><span>Сайты-визитки</span><span>Многостраничные сайты</span><span>Индивидуальный дизайн</span><span>Техническое сопровождение</span></div></div>
 <section><div class="w"><div class="sh"><span>КАК Я РАБОТАЮ</span><h2>Сайт под конкретный бизнес, а не по шаблону</h2></div><div class="fact" id="fc"></div></div></section>
 <section><div class="w"><div class="sh"><span>РАБОТЫ</span><h2>Избранные проекты</h2></div><div class="pf" id="pf2"></div><p style="margin-top:32px"><a class="cta" href="#works">Все работы <i></i></a></p></div></section>
 <section><div class="w"><div class="sh"><span>ЦЕНЫ</span><h2>Понятные стартовые цены</h2></div><div class="pt" id="pt"></div><a class="cta" href="#services">Все услуги и допы <i></i></a></div></section>
+<section><div class="w"><div class="sh"><span>ЭТАПЫ</span><h2>От идеи до готового сайта — шесть шагов</h2></div><div class="mini" id="mn"></div><a class="cta" href="#process">Подробнее о подходе <i></i></a></div></section>
+<section id="faq"><div class="w"><div class="sh"><span>ВОПРОСЫ</span><h2>Что обычно спрашивают перед стартом</h2></div><div class="ac rv"><details><summary><span>Чем это отличается от конструктора или шаблона?</span></summary><p>Я создаю сайт с нуля под ваш бизнес: индивидуальный дизайн, продуманная структура и собственная разработка. Это не готовый шаблон с вашим логотипом.</p></details><details><summary><span>Сколько это стоит?</span></summary><p>Лендинг — от 3 000 ₽, сайт-визитка — от 5 000 ₽, многостраничный сайт — от 7 000 ₽. Цены стартовые: итог зависит от задачи. Стоимость, сроки и состав работ я согласовываю заранее, а прикинуть сумму можно в калькуляторе на странице услуг.</p></details><details><summary><span>Хостинг и домен входят в разработку?</span></summary><p>Нет. Размещение на хостинге, домен и поддержка — отдельная услуга технического сопровождения от 500 ₽/мес. По окончании разработки я передаю готовый сайт и файлы проекта.</p></details><details><summary><span>С кем я буду работать?</span></summary><p>С одним человеком. Я работаю самостоятельно и лично веду проект: от обсуждения идеи до передачи результата.</p></details><details><summary><span>Можно ли добавить что-то позже?</span></summary><p>Да. Дополнительные страницы, разделы, анимации, каталог, интерактив и SEO можно добавить отдельно или включить в проект сразу. Стартовая цена дополнительных услуг — от 1 000 ₽.</p></details><details><summary><span>С чего начать?</span></summary><p>Напишите мне в WhatsApp, Telegram или MAX либо оставьте сообщение в форме на странице контактов. Обсудим вашу идею и задачи.</p></details></div></div></section>
 </div><div class="view" data-v="works"><section id="portfolio"><div class="w">
 <div class="sh"><span>01 / ПОРТФОЛИО</span><h2>Пять работ — пять разных визуальных миров</h2></div>
 <div class="pf" id="pf"></div>
@@ -804,7 +770,7 @@ section{padding:clamp(56px,7vw,96px) 0}
 <a class="tel" href="tel:+79635198885">+7 (963) 519-88-85</a>
 <div class="ms">
 <a href="https://wa.me/79635198885" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/></svg>WhatsApp</a>
-<a href="https://t.me/+79635198885" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>Telegram</a>
+<a href="https://t.me/Aht1les" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l12-9"/></svg>Telegram</a>
 <a href="https://max.ru/u/f9LHodD0cOJNCtIJo5uvysExZHz0xHab2mUZnPdONv7vYHtYnWkFtgzbdg8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M7 16V8l5 6 5-6v8"/></svg>MAX</a>
 </div>
 </div>
@@ -865,7 +831,7 @@ $("fm").addEventListener("submit",function(e){
   er.classList.add("ok");
   if(fmCh==="tg"||fmCh==="max"){
     var chName=fmCh==="tg"?"Telegram":"MAX";
-    var chUrl=fmCh==="tg"?"https://t.me/+79635198885":"https://max.ru/u/f9LHodD0cOJNCtIJo5uvysExZHz0xHab2mUZnPdONv7vYHtYnWkFtgzbdg8";
+    var chUrl=fmCh==="tg"?"https://t.me/Aht1les":"https://max.ru/u/f9LHodD0cOJNCtIJo5uvysExZHz0xHab2mUZnPdONv7vYHtYnWkFtgzbdg8";
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(v).then(function(){
         er.textContent="Сообщение скопировано — вставьте его в открывшемся чате "+chName+".";
@@ -881,9 +847,15 @@ $("fm").addEventListener("submit",function(e){
     window.open("https://wa.me/79635198885?text="+encodeURIComponent(v),"_blank","noopener");
   }
 });
-$("bt").onclick=function(){var o=$("nv").classList.toggle("o");this.setAttribute("aria-expanded",o)};
-$("nv").onclick=function(e){if(e.target.tagName==="A"){this.classList.remove("o");$("bt").setAttribute("aria-expanded","false")}};
+$("bt").onclick=function(){var o=$("nv").classList.toggle("o");this.setAttribute("aria-expanded",o);this.textContent=o?"✕":"≡"};
+$("nv").onclick=function(e){if(e.target.tagName==="A"){this.classList.remove("o");$("bt").setAttribute("aria-expanded","false");$("bt").textContent="≡"}};
 $("yr").textContent=new Date().getFullYear();
+var ic='<svg viewBox="0 0 24 24"><path d="M4 20l1.2-4.2A8 8 0 1 1 8.3 19z"/></svg>';
+$("mn").innerHTML=T.map(function(t,i){return '<a class="mn" href="#process"><b>0'+(i+1)+'</b><span>'+t[0]+'</span></a>'}).join("");
+[].forEach.call(document.querySelectorAll("#sv .sc"),function(c,i){if(S[i])c.insertAdjacentHTML("beforeend",'<a class="ord" href="#contacts" data-order="'+S[i][0]+'">Заказать · '+S[i][1].toLowerCase()+' &rarr;</a>')});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-order]");if(a&&$("msg"))$("msg").value="Здравствуйте! Хочу заказать: "+a.dataset.order+". Подскажите, пожалуйста, детали.\n"});
+document.body.insertAdjacentHTML("beforeend",'<a id="fab" href="https://wa.me/79635198885" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">'+ic+'Написать мне</a>');
+(function(){var f=$("fab");function u(){f.classList.toggle("s",(window.scrollY||0)>480&&location.hash!=="#contacts")}window.addEventListener("scroll",u,{passive:true});window.addEventListener("hashchange",u);u()})();
 var els=document.querySelectorAll(".rv");
 if("IntersectionObserver"in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("v");io.unobserve(x.target)}})},{threshold:.1});els.forEach(function(el){io.observe(el)})}else{els.forEach(function(el){el.classList.add("v")})}
 var V=[].slice.call(document.querySelectorAll(".view")),TT={home:"Разработка индивидуальных сайтов для малого бизнеса",works:"Портфолио",services:"Услуги и цены",process:"Подход и этапы работы",contacts:"Контакты"};
@@ -924,11 +896,10 @@ if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:re
 var bI=0,xs={},mt=0;function num(s){return parseInt(s.replace(/\D/g,""),10)}
 $("bs").innerHTML=S.slice(0,3).map(function(s,i){return '<button type="button" class="opt" data-b="'+i+'" aria-pressed="'+(i===0)+'"><span>'+s[0].replace("Разработка ","")+'</span><b>'+s[1].replace("От","от")+'</b></button>'}).join("");
 $("xs").innerHTML=E.map(function(e,i){return '<button type="button" class="opt" data-x="'+i+'" aria-pressed="false"><span>'+e[0]+'</span><b>'+e[1]+'</b></button>'}).join("")+'<button type="button" class="opt" data-m="1" aria-pressed="false"><span>Техническое сопровождение</span><b>от 500 ₽/мес.</b></button>';
-var displayedSum=null,targetSum=0,sumRaf=0;
+var displayedSum=null,sumRaf=0;
 function upd(instant){
   var t=num(S[bI][1]),n=0;
   for(var k in xs)if(xs[k]){t+=num(E[k][1]);n++}
-  targetSum=t;
   $("sl").textContent=S[bI][0].replace("Разработка ","")+(n?" + доп. услуг: "+n:"")+(mt?" · сопровождение от 500 ₽/мес.":"");
   var sumEl=$("sum"),totEl=sumEl&&sumEl.closest(".tot");
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -957,7 +928,7 @@ function upd(instant){
   sumRaf=requestAnimationFrame(tick);
 }
 $("calc").addEventListener("click",function(e){var b=e.target.closest(".opt");if(!b)return;var d=b.dataset;if(d.b!==undefined){bI=+d.b;[].forEach.call($("bs").children,function(c){c.setAttribute("aria-pressed",c===b)})}else if(d.x!==undefined){xs[d.x]=!xs[d.x];b.setAttribute("aria-pressed",!!xs[d.x])}else{mt=!mt;b.setAttribute("aria-pressed",!!mt)}upd()});
-$("cb").onclick=function(){$("msg").value="Здравствуйте! Хочу обсудить проект: "+$("sl").textContent+". Ориентировочно от "+targetSum.toLocaleString("ru-RU")+" ₽.";location.hash="contacts"};upd(true);
+$("cb").onclick=function(){$("msg").value="Здравствуйте! Хочу обсудить проект: "+$("sl").textContent+". Ориентировочно "+$("sum").textContent+".";location.hash="contacts"};upd(true);
 var PC=[["#1a1410","#cfc3b4","#d6a56e"],["#2a2522","#d8cfc6","#b08d6a"],["#efe6da","#4a3226","#8a5a3c"],["#14302a","#cfe0d3","#9fc7a5"],["#1b1230","#d9d0ea","#b79be0"]];
 document.body.insertAdjacentHTML("beforeend",'<div id="pv" aria-hidden="true"></div>');var pv=$("pv");
 if(matchMedia("(pointer:fine)").matches){document.addEventListener("mouseover",function(e){var a=e.target.closest&&e.target.closest(".pi");if(!a){pv.classList.remove("s");return}var i=parseInt(a.querySelector(".n").textContent,10)-1,c=PC[i],p=P[i];pv.innerHTML='<div class="mb"><i></i><i></i><i></i><span>'+p[2].replace("https://","").replace(/\/$/,"")+'</span></div><div class="mm" style="background:'+c[0]+';color:'+c[1]+'"><h4 style="color:'+c[2]+'">'+p[0]+'</h4><u></u><u style="width:45%"></u><s></s></div>';pv.classList.add("s")});document.addEventListener("mousemove",function(e){pv.style.transform="translate("+Math.min(e.clientX+24,innerWidth-320)+"px,"+Math.min(e.clientY+24,innerHeight-210)+"px)"})}
@@ -965,10 +936,10 @@ if(matchMedia("(pointer:fine)").matches){document.addEventListener("mouseover",f
 /* Brand intro: once per tab, and never for reduced-motion users */
 (function(){
  var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(!reduce&&!sessionStorage.getItem("fc-intro-seen")){
+ if(!reduce&&!(function(){try{return sessionStorage.getItem("fc-intro-seen")}catch(e){return 0}})()){
   var source=document.querySelector(".logo img").src,layer=document.createElement("div");layer.id="fc-intro";layer.setAttribute("aria-hidden","true");
   layer.innerHTML='<div class="intro-mark"><img alt="" src="'+source+'"><img alt="" src="'+source+'"><img alt="" src="'+source+'"><i class="intro-line"></i></div><span class="intro-word">FROST CODE</span>';
-  document.body.appendChild(layer);sessionStorage.setItem("fc-intro-seen","1");
+  document.body.appendChild(layer);try{sessionStorage.setItem("fc-intro-seen","1")}catch(e){}
   setTimeout(function(){layer.classList.add("done");setTimeout(function(){layer.remove()},700)},2050);
  }
 })();
@@ -1185,42 +1156,6 @@ if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion:re
     });
   });
 }
-
-
-/* Mobile menu: Escape & outside click + button state */
-(function(){
-  var bt=$("bt"),nv=$("nv");
-  function setMenu(open){
-    nv.classList.toggle("o",open);
-    bt.setAttribute("aria-expanded",String(open));
-    bt.textContent=open?"×":"≡";
-  }
-  bt.onclick=function(e){
-    e.stopPropagation();
-    setMenu(!nv.classList.contains("o"));
-  };
-  nv.onclick=function(e){
-    if(e.target.tagName==="A")setMenu(false);
-  };
-  document.addEventListener("click",function(e){
-    if(nv.classList.contains("o")&&!nv.contains(e.target)&&e.target!==bt)setMenu(false);
-  });
-  document.addEventListener("keydown",function(e){
-    if(e.key==="Escape"&&nv.classList.contains("o"))setMenu(false);
-  });
-})();
-
-/* Release hero CTA transform after entrance animation so hover magnet works cleanly */
-(function(){
-  var hCta=document.querySelector(".hero .cta");
-  if(hCta){
-    hCta.addEventListener("animationend",function(){
-      hCta.style.opacity="1";
-      hCta.style.transform="none";
-      hCta.style.animation="none";
-    },{once:true});
-  }
-})();
 
 window.addEventListener("hashchange",function(){route(false)});
 route(true);
